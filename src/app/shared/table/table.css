@@ -1,0 +1,32 @@
+.paginacion {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+button {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+}
+
+button:hover:not(.activa):not(:disabled) {
+    background: #f1f1f1;
+}
+
+button.activa {
+    background: #1976d2;
+    color: white;
+    border-color: #1976d2;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.puntos {
+    padding: 6px 10px;
+}

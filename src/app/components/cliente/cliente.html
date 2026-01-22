@@ -1,0 +1,87 @@
+<div class="container">
+    <div class="row row-top">
+        <app-buscador (open)="abrirModal()">></app-buscador>
+    </div>
+
+    <div class="row row-bottom">
+        <app-table [cabeceras]="cabeceras" [datos]="datos" (cargar)="leer($event)"
+            (pagina)="cambiarPagina($event)"></app-table>
+    </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="abrir">
+    <div class="modal">
+        <button class="close-btn" (click)="cerrarModal()">✖</button>
+
+        <form #f="ngForm" (ngSubmit)="enviar(f)" class="form">
+
+            <div>
+                <label>Nombre</label>
+                <input type="text" name="nombre" [(ngModel)]="cliente.nombre" required #nombre="ngModel" />
+                <small *ngIf="nombre.invalid && nombre.touched">Campo requerido</small>
+            </div>
+
+            <div>
+                <label>Género</label>
+                <select name="genero" [(ngModel)]="cliente.genero" required #genero="ngModel">
+                    <option value="">Seleccione</option>
+                    <option value="M">Masculino</option>
+                    <option value="F">Femenino</option>
+                </select>
+                <small *ngIf="genero.invalid && genero.touched">Campo requerido</small>
+            </div>
+
+            <div>
+                <label>Edad</label>
+                <input type="number" name="edad" [(ngModel)]="cliente.edad" required min="1" #edad="ngModel" />
+                <small *ngIf="edad.invalid && edad.touched">Edad inválida</small>
+            </div>
+
+            <div>
+                <label>Identificación</label>
+                <input type="text" name="identificacion" [(ngModel)]="cliente.identificacion" required
+                    #identificacion="ngModel" />
+                <small *ngIf="identificacion.invalid && identificacion.touched">
+                    Campo requerido
+                </small>
+            </div>
+
+            <div>
+                <label>Dirección</label>
+                <input type="text" name="direccion" [(ngModel)]="cliente.direccion" required #direccion="ngModel" />
+                <small *ngIf="direccion.invalid && direccion.touched">
+                    Campo requerido
+                </small>
+            </div>
+
+            <div>
+                <label>Teléfono</label>
+                <input type="text" name="telefono" [(ngModel)]="cliente.telefono" required #telefono="ngModel" />
+                <small *ngIf="telefono.invalid && telefono.touched">
+                    Campo requerido
+                </small>
+            </div>
+
+            <div>
+                <label>Contraseña</label>
+                <input type="password" name="contrasena" [(ngModel)]="cliente.contrasena" required
+                    #contrasena="ngModel" />
+                <small *ngIf="contrasena.invalid && contrasena.touched">
+                    Campo requerido
+                </small>
+            </div>
+
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox" name="estado" [(ngModel)]="cliente.estado" #estado="ngModel" />
+                    Estado activo
+                </label>
+            </div>
+
+            <button type="submit">Guardar</button>
+
+        </form>
+
+        <button (click)="cerrarModal()">Cerrar</button>
+    </div>
+</div>

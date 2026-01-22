@@ -1,0 +1,50 @@
+<table border="1" width="100%">
+    <thead>
+        <tr>
+            <th *ngFor="let cabecera of cabeceras">
+                {{ cabecera }}
+            </th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let fila of datos">
+
+            <td *ngFor="let valor of fila; let i = index">
+
+                <ng-container *ngIf="i !== fila.length - 1">
+                    {{ valor }}
+                </ng-container>
+
+                <ng-container *ngIf="i === fila.length - 1">
+                    <button (click)="editaFilar(fila[0])">Editar</button>
+                    <button >Eliminar</button>
+                </ng-container>
+
+            </td>
+
+        </tr>
+    </tbody>
+</table>
+
+<div class="paginacion">
+
+    <button (click)="cambiarPagina(paginaActual - 1)" [disabled]="paginaActual === 1">
+        ‹ Anterior
+    </button>
+
+    <ng-container *ngFor="let p of paginasVisibles">
+        <button *ngIf="p !== '...'; else puntos" (click)="cambiarPagina(p)" [class.activa]="p === paginaActual">
+            {{ p }}
+        </button>
+
+        <ng-template #puntos>
+            <span class="puntos">...</span>
+        </ng-template>
+    </ng-container>
+
+    <button (click)="cambiarPagina(paginaActual + 1)" [disabled]="paginaActual === totalPaginas">
+        Siguiente ›
+    </button>
+
+</div>

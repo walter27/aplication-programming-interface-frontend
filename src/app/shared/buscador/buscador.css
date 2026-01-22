@@ -1,0 +1,22 @@
+* {
+    box-sizing: border-box;
+}
+
+.input-container {
+    display: flex;
+    width: 100%;
+}
+
+.input-field {
+    flex: 0 0 90%;
+    padding: 10px;
+    font-size: 16px;
+}
+
+.btn-action {
+    flex: 0 0 10%;
+    min-width: 60px;
+    /* evita que quede muy pequeño */
+    font-size: 16px;
+    cursor: pointer;
+}

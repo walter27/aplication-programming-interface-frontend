@@ -1,0 +1,12 @@
+ul {
+    list-style: none;
+}
+
+li {
+    margin-bottom: 16px;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
