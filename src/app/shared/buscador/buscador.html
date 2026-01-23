@@ -1,6 +1,7 @@
 <div class="input-container">
-    <input type="text" placeholder="Escribe aquí..." class="input-field" />
-    <button class="btn-action" (click)="openModal()">
-        Enviar
+    <input [(ngModel)]="palabra" (keyup.enter)="buscar()" type="text" placeholder="Buscar"
+        class="input-field" />
+    <button class="btn-action" (click)="abrirModal()">
+        Nuevo
     </button>
 </div>

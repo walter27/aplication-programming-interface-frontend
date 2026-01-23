@@ -11,12 +11,13 @@
     flex: 0 0 90%;
     padding: 10px;
     font-size: 16px;
+    margin-right: 10px;
 }
 
 .btn-action {
     flex: 0 0 10%;
-    min-width: 60px;
-    /* evita que quede muy pequeño */
+    min-width: 20px;
+    background: #a4a7a4;
     font-size: 16px;
     cursor: pointer;
 }

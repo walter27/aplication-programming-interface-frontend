@@ -5,28 +5,37 @@ import { FormsModule } from '@angular/forms';
 import { ClienteDto } from '../../interfaces/interface.dto';
 import { Api } from '../../services/api';
 import { Tabla } from '../../shared/table/table';
+import { Mensaje } from '../../shared/mensaje/mensaje';
 
 @Component({
   standalone: true,
   selector: 'app-cliente',
-  imports: [Buscador, Tabla, CommonModule, FormsModule],
+  imports: [Buscador, Tabla, Mensaje, CommonModule, FormsModule],
   templateUrl: './cliente.html',
   styleUrl: './cliente.css',
 })
 export class Cliente implements OnInit {
 
-
+  mensaje: string = '';
   pagina = 0;
   abrir = false;
-  cliente: ClienteDto;
+  mostrar = false
+  btnCancelar = false;
+  cliente!: ClienteDto;
   cabeceras: string[] = [];
   datos: string[][] = [];
   clientes: ClienteDto[] = []
+  registros: ClienteDto[] = []
 
   constructor(
     private apiService: Api,
     private cdr: ChangeDetectorRef
   ) {
+    this.nuevo();
+    this.cabeceras = ['Id', 'Nombre', 'Genero', 'Edad', 'Identificacion', 'Dirección', 'Télefono', 'Contrasena', 'Estado', 'Acciones']
+  }
+
+  nuevo() {
     this.cliente = {
       clienteId: null as number | null,
       nombre: '',
@@ -38,8 +47,6 @@ export class Cliente implements OnInit {
       contrasena: '',
       estado: false
     };
-
-    this.cabeceras = ['Id', 'Nombre', 'Genero', 'Edad', 'Identificacion', 'Dirección', 'Télefono', 'Contrasena', 'Estado', 'Acciones']
   }
 
   ngOnInit() {
@@ -48,9 +55,14 @@ export class Cliente implements OnInit {
 
   leer(idCliente: any) {
     this.abrir = true;
+    this.cargar(idCliente)
+  }
+
+  cargar(idCliente: any) {
     let id = parseInt(idCliente);
     let cliente = this.clientes.find(cliente => cliente.clienteId === id)
     if (cliente) this.cliente = { ...cliente }
+    this.cdr.detectChanges();
   }
 
 
@@ -60,6 +72,8 @@ export class Cliente implements OnInit {
       return;
     }
     this.cliente.clienteId !== null ? this.editar() : this.crear()
+    this.nuevo()
+
   }
 
   crear() {
@@ -67,8 +81,11 @@ export class Cliente implements OnInit {
       next: (respuesta) => {
         this.abrir = false;
         this.listar(this.pagina);
+        this.mostrarMensaje('Cliente registrado con exito')
       },
       error: (err) => {
+        this.abrir = false;
+        this.mostrarMensaje('Error al registrar cliente')
         console.error('Error:', err);
       },
     })
@@ -79,8 +96,11 @@ export class Cliente implements OnInit {
       next: (respuesta) => {
         this.abrir = false;
         this.listar(this.pagina);
+        this.mostrarMensaje('Cliente actualizado con exito')
       },
       error: (err) => {
+        this.abrir = false;
+        this.mostrarMensaje('Error al actualizar cliente')
         console.error('Error:', err);
       },
     })
@@ -90,9 +110,21 @@ export class Cliente implements OnInit {
     this.pagina = pagina;
     this.apiService.listarCliente(pagina).subscribe({
       next: (respuesta) => {
+        this.agregar(respuesta)
         this.clientes = respuesta;
         this.datos = this.generarDatos(respuesta)
         this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error:', err);
+      },
+    })
+  }
+
+  eliminar() {
+    this.apiService.eliminarCliente(this.cliente.clienteId!).subscribe({
+      next: (respuesta) => {
+        this.listar(this.pagina)
       },
       error: (err) => {
         console.error('Error:', err);
@@ -116,6 +148,22 @@ export class Cliente implements OnInit {
     return datos;
   }
 
+  agregar(nuevos: ClienteDto[]) {
+    const idsExistentes = new Set(this.registros.map(c => c.clienteId));
+    const filtrados = nuevos.filter(c => !idsExistentes.has(c.clienteId));
+    this.registros = [...this.registros, ...filtrados];
+  }
+
+  buscar(texto: any) {
+    const termino = texto.toLowerCase().trim();
+    let clientes = this.registros.filter(obj =>
+      Object.values(obj).some(valor =>
+        String(valor).toLowerCase().includes(termino)
+      )
+    );
+    this.datos = this.generarDatos([...clientes])
+  }
+
   cambiarPagina(pagina: any) {
     this.clientes = [];
     let validacion = pagina - 1;
@@ -128,5 +176,23 @@ export class Cliente implements OnInit {
 
   cerrarModal() {
     this.abrir = false;
+  }
+
+  abrirMensaje(idCliente: any) {
+    this.mostrar = true;
+    this.btnCancelar = true;
+    this.cargar(idCliente)
+    this.mensaje = `¿Elminar a ${this.cliente.nombre}?`
+  }
+
+  mostrarMensaje(mensaje: string) {
+    this.mostrar = true;
+    this.btnCancelar = false;
+    this.mensaje = mensaje
+  }
+
+  cerrarMensaje(accion: any) {
+    this.mostrar = false;
+    accion === 'cerrar' ? this.mostrar : this.eliminar();
   }
 }

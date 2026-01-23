@@ -1,0 +1,21 @@
+<div class="modal-backdrop">
+    <div class="modal">
+
+        <div class="contenedor">
+            <div class="fila">
+                <button class="close-btn" (click)="cerrarModal('cerrar')">✖</button>
+            </div>
+            <div class="fila" style="text-align: center; font-size: 20px;">
+                {{mensaje}}
+
+            </div>
+            <div class="fila">
+                <div style="display: flex; width: 100%;">
+                    <button class="aceptar" *ngIf="btnCancelar" (click)="cerrarModal('eliminar')">Aceptar</button>
+                    <button class="cancelar"  (click)="cerrarModal('cerrar')">  {{ btnCancelar ? 'Cancelar' : 'Aceptar' }}</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

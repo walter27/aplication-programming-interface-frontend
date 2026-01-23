@@ -17,8 +17,8 @@
                 </ng-container>
 
                 <ng-container *ngIf="i === fila.length - 1">
-                    <button (click)="editaFilar(fila[0])">Editar</button>
-                    <button >Eliminar</button>
+                    <button class="editar" (click)="editaFilar(fila[0])">Editar</button>
+                    <button class="eliminar" (click)=abrirModal(fila[0])>Eliminar</button>
                 </ng-container>
 
             </td>

@@ -1,11 +1,11 @@
 <div class="container">
     <div class="row row-top">
-        <app-buscador (open)="abrirModal()">></app-buscador>
+        <app-buscador (texto)="buscar($event)" (open)="abrirModal()">></app-buscador>
     </div>
 
     <div class="row row-bottom">
-        <app-table [cabeceras]="cabeceras" [datos]="datos" (cargar)="leer($event)"
-            (pagina)="cambiarPagina($event)"></app-table>
+        <app-table [cabeceras]="cabeceras" [datos]="datos" (cargar)="leer($event)" (pagina)="cambiarPagina($event)"
+            (abrir)="abrirMensaje($event)"></app-table>
     </div>
 </div>
 
@@ -78,10 +78,14 @@
                 </label>
             </div>
 
-            <button type="submit">Guardar</button>
-
+            <div style="display: flex; width: 100%;">
+                <button [disabled]="f.invalid" class="guardar" type="submit">Guardar</button>
+                <button class="cancelar" (click)="cerrarModal()">Cerrar</button>
+            </div>
         </form>
 
-        <button (click)="cerrarModal()">Cerrar</button>
     </div>
 </div>
+
+<app-mensaje (cerrar)="cerrarMensaje($event)" [btnCancelar]="btnCancelar" [mensaje]="mensaje"
+    *ngIf="mostrar === true"></app-mensaje>

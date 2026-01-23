@@ -10,6 +10,15 @@ export interface ClienteDto {
     estado: boolean;
 }
 
+export interface CuentaDto {
+    id: number;
+    numeroCuenta: string;
+    tipoCuenta: string;
+    saldoIncial: number;
+    estado: boolean;
+    idCliente: number;
+}
+
 export interface RespuestaDto {
     codigo: number;
     mensaje: string;

@@ -37,6 +37,14 @@ export class Api {
       catchError(this.errorHandler));
   }
 
+  eliminarCliente(idCliente: number) {
+    return this.http.delete<RespuestaDto>(`${this.clienteUrl}/eliminar/${idCliente}`).pipe(
+      map((respuesta: RespuestaDto) => {
+        return respuesta.objeto
+      }),
+      catchError(this.errorHandler));
+  }
+
   errorHandler(error: HttpErrorResponse) {
     return throwError(() => error);
   }

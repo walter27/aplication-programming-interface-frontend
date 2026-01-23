@@ -14,6 +14,8 @@ export class Tabla {
   @Input() datos: any[] = []
   @Output() pagina = new EventEmitter<number>();
   @Output() cargar = new EventEmitter<void>();
+  @Output() abrir = new EventEmitter<void>();
+
 
   pageSize = 5;
   paginaActual = 1
@@ -64,6 +66,11 @@ export class Tabla {
     }
 
     return paginas;
+  }
+
+  abrirModal(idCliente: any) {
+    console.log("Brir modal");
+    this.abrir.emit(idCliente)
   }
 
 
