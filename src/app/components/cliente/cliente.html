@@ -5,7 +5,7 @@
 
     <div class="row row-bottom">
         <app-table [cabeceras]="cabeceras" [datos]="datos" (cargar)="leer($event)" (pagina)="cambiarPagina($event)"
-            (abrir)="abrirMensaje($event)"></app-table>
+            (abrir)="abrirMensaje($event)" (seleccion)="seleccionar"></app-table>
     </div>
 </div>
 
@@ -88,4 +88,4 @@
 </div>
 
 <app-mensaje (cerrar)="cerrarMensaje($event)" [btnCancelar]="btnCancelar" [mensaje]="mensaje"
-    *ngIf="mostrar === true"></app-mensaje>
+    *ngIf="mostrar"></app-mensaje>

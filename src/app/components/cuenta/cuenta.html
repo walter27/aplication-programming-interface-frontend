@@ -1,1 +1,67 @@
-<p>cuenta works!</p>
+<div class="container">
+    <div class="row row-top">
+        <app-buscador (texto)="buscar($event)" (open)="seleccionarCliente()"></app-buscador>
+    </div>
+
+    <div class="row row-bottom">
+        <app-table [cabeceras]="cabeceras" [datos]="datos" (cargar)="leer($event)" (pagina)="cambiarPagina($event)"
+            (abrir)="abrirMensaje($event)"></app-table>
+    </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="abrirFormulario===true">
+    <div class="modal">
+        <button class="close-btn" (click)="cerrarModal()">✖</button>
+        <h4>Cuenta</h4>
+        <form #f="ngForm" (ngSubmit)="enviar(f)" class="form">
+
+            <!-- Cliente -->
+            <label>Cliente</label>
+            <input disabled type="text" name="nombreCliente" [(ngModel)]="cliente.nombre">
+
+            <!-- Número de cuenta -->
+            <label>Número de Cuenta</label>
+            <input type="text" name="numeroCuenta" [(ngModel)]="cuenta.numeroCuenta" required #numero="ngModel">
+            <small *ngIf="numero.invalid && numero.touched">Requerido</small>
+
+            <!-- Tipo de cuenta -->
+            <label>Tipo de Cuenta</label>
+            <select name="tipoCuenta" [(ngModel)]="cuenta.tipoCuenta" required #tipo="ngModel">
+                <option value="">Seleccione</option>
+                <option value="AHORRO">Ahorro</option>
+                <option value="CORRIENTE">Corriente</option>
+            </select>
+            <small *ngIf="tipo.invalid && tipo.touched">Requerido</small>
+
+            <!-- Saldo inicial -->
+            <label>Saldo Inicial</label>
+            <input type="number" name="saldoInicial" [(ngModel)]="cuenta.saldoInicial" required min="0"
+                #saldo="ngModel">
+            <small *ngIf="saldo.invalid && saldo.touched">
+                Saldo válido requerido
+            </small>
+
+            <!-- Estado -->
+            <label>
+                <input type="checkbox" name="estado" [(ngModel)]="cuenta.estado" >
+                Activa
+            </label>
+
+            <br><br>
+            <div style="display: flex; width: 100%;">
+
+                <button class="guardar" type="submit" [disabled]="f.invalid">
+                    Guardar
+                </button>
+
+                <button class="cancelar" (click)="cerrarModal()" type="submit">
+                    Cancelar
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<app-mensaje (cerrar)="cerrarMensaje($event)" [btnCancelar]="btnCancelar" [mensaje]="mensaje"
+    *ngIf="mostrar"></app-mensaje>

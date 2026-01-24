@@ -8,7 +8,7 @@
     </thead>
 
     <tbody>
-        <tr *ngFor="let fila of datos">
+        <tr *ngFor="let fila of datosPaginados">
 
             <td *ngFor="let valor of fila; let i = index">
 
@@ -18,7 +18,9 @@
 
                 <ng-container *ngIf="i === fila.length - 1">
                     <button class="editar" (click)="editaFilar(fila[0])">Editar</button>
-                    <button class="eliminar" (click)=abrirModal(fila[0])>Eliminar</button>
+                    <button class="eliminar" (click)="abrirModal(fila[0])">Eliminar</button>
+                    <button *ngIf="seleccion === true" class="seleccionar"
+                        (click)="seleccionar(fila[0])">Seleccionar</button>
                 </ng-container>
 
             </td>

@@ -1,1 +1,66 @@
-<p>movimiento works!</p>
+<div class="container">
+    <div class="row row-top">
+        <app-buscador (texto)="buscar($event)" (open)="seleccionarCuenta()"></app-buscador>
+    </div>
+
+    <div class="row row-bottom">
+        <app-table [cabeceras]="cabeceras" [datos]="datos" (cargar)="leer($event)" (pagina)="cambiarPagina($event)"
+            (abrir)="abrirMensaje($event)"></app-table>
+    </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="abrirFormulario===true">
+    <div class="modal">
+        <button class="close-btn" (click)="cerrarModal()">✖</button>
+        <h4>Movimiento</h4>
+        <form #f="ngForm" (ngSubmit)="enviar(f)" class="form">
+            <div>
+                <label>Numero cuenta</label>
+                <input type="text" name="numeroCuenta" [(ngModel)]="cuenta.numeroCuenta" #numeroCuenta="ngModel" />
+            </div>
+            <div>
+                <label>Fecha</label>
+                <input type="text" name="fecha" [(ngModel)]="movimiento.fecha" disabled #fecha="ngModel" />
+            </div>
+            <div>
+                <label>Tipo Movimiento</label>
+                <select name="tipoMovimiento" [(ngModel)]="movimiento.tipoMovimiento" required #tipo="ngModel">
+                    <option value="">Seleccione</option>
+                    <option value="DEPOSITO">Depósito</option>
+                    <option value="RETIRO">Retiro</option>
+                </select>
+                <small *ngIf="tipo.invalid && tipo.touched">Seleccione un tipo</small>
+            </div>
+            <div>
+                <label>Valor</label>
+                <input type="number" name="valor" [(ngModel)]="movimiento.valor" required min="1" #valor="ngModel" />
+                <small *ngIf="valor.invalid && valor.touched">
+                    El valor es obligatorio y mayor a 0
+                </small>
+            </div>
+            <div>
+                <label>Saldo</label>
+                <input type="number" name="saldo" [(ngModel)]="movimiento.saldo" disabled required #saldo="ngModel" />
+                <small *ngIf="saldo.invalid && saldo.touched">
+                    El saldo es obligatorio
+                </small>
+            </div>
+            <br><br>
+            <div style="display: flex; width: 100%;">
+
+                <button class="guardar" type="submit" [disabled]="f.invalid">
+                    Guardar
+                </button>
+
+                <button class="cancelar" (click)="cerrarModal()" type="submit">
+                    Cancelar
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<app-mensaje (cerrar)="cerrarMensaje($event)" [btnCancelar]="btnCancelar" [mensaje]="mensaje"
+    *ngIf="mostrar"></app-mensaje>

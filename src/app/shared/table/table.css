@@ -16,7 +16,11 @@ button {
 }
 
 .eliminar {
-    background: #898a8a;
+    background: #8f9191;
+}
+
+.seleccionar {
+    background: #707070;
 }
 
 button:hover:not(.activa):not(:disabled) {

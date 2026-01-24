@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, output, Output, signal, Signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'app-table',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './table.html',
   styleUrl: './table.css',
 })
@@ -13,12 +14,27 @@ export class Tabla {
   @Input() cabeceras: any[] = [];
   @Input() datos: any[] = []
   @Output() pagina = new EventEmitter<number>();
-  @Output() cargar = new EventEmitter<void>();
-  @Output() abrir = new EventEmitter<void>();
+  @Output() cargar = new EventEmitter<number>();
+  @Output() abrir = new EventEmitter<number>();
 
+  seleccion: boolean = false;
+  origen: string = ''
 
   pageSize = 5;
   paginaActual = 1
+
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router) {
+  }
+
+  ngOnInit() {
+    let origen: any = this.route.snapshot.queryParamMap.get('seleccionar');
+    if (origen) {
+      this.seleccion = true
+      this.origen = origen
+    }
+  }
 
   get totalPaginas(): number {
     return 10;
@@ -27,18 +43,6 @@ export class Tabla {
   get datosPaginados(): string[][] {
     const inicio = (this.paginaActual - 1) * this.pageSize;
     return this.datos.slice(inicio, inicio + this.pageSize);
-  }
-
-  editaFilar(idCliente: any) {
-    this.cargar.emit(idCliente);
-    console.log(idCliente);
-
-  }
-
-  cambiarPagina(p: any) {
-    if (p < 1 || p > this.totalPaginas) return;
-    this.paginaActual = p;
-    this.pagina.emit(p);
   }
 
   get paginasVisibles(): (number | string)[] {
@@ -68,11 +72,22 @@ export class Tabla {
     return paginas;
   }
 
-  abrirModal(idCliente: any) {
-    console.log("Brir modal");
-    this.abrir.emit(idCliente)
+  editaFilar(id: any) {
+    this.cargar.emit(id);
   }
 
+  cambiarPagina(p: any) {
+    if (p < 1 || p > this.totalPaginas) return;
+    this.paginaActual = p;
+    this.pagina.emit(p);
+  }
 
+  abrirModal(id: any) {
+    this.abrir.emit(id)
+  }
+
+  seleccionar(id: any) {
+    this.router.navigateByUrl(`/mantenimiento/${this.origen}/${id}`)
+  }
 
 }

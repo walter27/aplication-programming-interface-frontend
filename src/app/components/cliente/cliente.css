@@ -1,26 +1,3 @@
-* {
-    box-sizing: border-box;
-}
-
-.container {
-    display: grid;
-    grid-template-rows: auto auto;
-    width: 100%;
-    border: 1px solid #ccc;
-}
-
-.row {
-    padding: 16px;
-}
-
-.row-top {
-    background-color: #f4f6f8;
-}
-
-.row-bottom {
-    background-color: #e1e5ea;
-}
-
 .modal-backdrop {
     position: fixed;
     top: 0;
@@ -61,6 +38,7 @@
     flex-direction: column;
     gap: 12px;
     margin-top: 30px;
+    padding: 20px 30px 10px 20px
 }
 
 label {
@@ -93,9 +71,9 @@ button {
 }
 
 .guardar {
-    background: #a4a7a4;
+    background: #696868;
 }
 
 .cancelar {
-    background: #696868;
+    background: #918f8f;
 }

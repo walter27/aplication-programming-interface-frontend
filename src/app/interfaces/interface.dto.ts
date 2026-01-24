@@ -11,16 +11,25 @@ export interface ClienteDto {
 }
 
 export interface CuentaDto {
-    id: number;
+    id: number | null;
     numeroCuenta: string;
     tipoCuenta: string;
-    saldoIncial: number;
+    saldoInicial: number | null;
     estado: boolean;
-    idCliente: number;
+    idCliente: number | null;
 }
 
 export interface RespuestaDto {
     codigo: number;
     mensaje: string;
     objeto: any;
+}
+
+export interface MovimientoDto {
+    id: number | null;
+    fecha: string;
+    tipoMovimiento: string;
+    valor: number | null;
+    saldo: number | null;
+    idCuenta: number | null;
 }

@@ -6,11 +6,12 @@ import { ClienteDto } from '../../interfaces/interface.dto';
 import { Api } from '../../services/api';
 import { Tabla } from '../../shared/table/table';
 import { Mensaje } from '../../shared/mensaje/mensaje';
+import { RouterModule } from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'app-cliente',
-  imports: [Buscador, Tabla, Mensaje, CommonModule, FormsModule],
+  imports: [Buscador, Tabla, Mensaje, CommonModule, FormsModule, RouterModule],
   templateUrl: './cliente.html',
   styleUrl: './cliente.css',
 })
@@ -21,6 +22,7 @@ export class Cliente implements OnInit {
   abrir = false;
   mostrar = false
   btnCancelar = false;
+  seleccionar: boolean = false;
   cliente!: ClienteDto;
   cabeceras: string[] = [];
   datos: string[][] = [];
@@ -50,7 +52,10 @@ export class Cliente implements OnInit {
   }
 
   ngOnInit() {
+
+
     this.listar(this.pagina)
+
   }
 
   leer(idCliente: any) {
@@ -73,7 +78,6 @@ export class Cliente implements OnInit {
     }
     this.cliente.clienteId !== null ? this.editar() : this.crear()
     this.nuevo()
-
   }
 
   crear() {
@@ -127,6 +131,7 @@ export class Cliente implements OnInit {
         this.listar(this.pagina)
       },
       error: (err) => {
+        this.mostrarMensaje('Error al eliminar cliente')
         console.error('Error:', err);
       },
     })

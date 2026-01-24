@@ -20,6 +20,16 @@ export const ROUTES_COMPONENTS: Routes = [
                 path: 'movimiento',
                 loadComponent: () =>
                     import('./movimiento/movimiento').then(m => m.Movimiento)
+            },
+            {
+                path: 'cuenta/:idCliente',
+                loadComponent: () =>
+                    import('./cuenta/cuenta').then(m => m.Cuenta)
+            },
+            {
+                path: 'movimiento/:idCuenta',
+                loadComponent: () =>
+                    import('./movimiento/movimiento').then(m => m.Movimiento)
             }
         ]
     }
