@@ -234,7 +234,6 @@ export class Movimiento implements OnInit {
     const ss = String(ahora.getSeconds()).padStart(2, '0');
     this.movimiento.fecha = `${this.movimiento.fecha}T${hh}:${mm}:${ss}`;
     console.log('FECHAAA', this.movimiento.fecha);
-
   }
 
   cambiarPagina(pagina: any) {

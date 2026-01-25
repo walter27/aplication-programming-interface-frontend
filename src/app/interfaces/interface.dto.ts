@@ -33,3 +33,14 @@ export interface MovimientoDto {
     saldo: number | null;
     idCuenta: number | null;
 }
+
+export interface ReporteDto {
+    fecha: string;
+    cliente: string;
+    numeroCuenta: string;
+    tipo: string;
+    saldoInicial: number | null;
+    estado: boolean;
+    movimiento: string;
+    saldoDisponible: number | null
+}

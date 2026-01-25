@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ClienteDto, CuentaDto, MovimientoDto, RespuestaDto } from '../interfaces/interface.dto';
 import { catchError, map, throwError } from 'rxjs';
@@ -130,6 +130,17 @@ export class Api {
 
   buscarMovimiento(idCuenta: number) {
     return this.http.get<RespuestaDto>(`${this.movimienttoUrl}/buscar/${idCuenta}`).pipe(
+      map((respuesta: RespuestaDto) => {
+        return respuesta.objeto
+      }),
+      catchError(this.errorHandler));
+  }
+
+  generarReporte(fechaInicio: string, fechaFin: string, tipo: string) {
+    const params = new HttpParams()
+      .set('fechaInicio', fechaInicio)
+      .set('fechaFin', fechaFin);
+    return this.http.get<RespuestaDto>(`${this.movimienttoUrl}/${tipo}`, { params }).pipe(
       map((respuesta: RespuestaDto) => {
         return respuesta.objeto
       }),

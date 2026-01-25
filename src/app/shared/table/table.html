@@ -12,11 +12,11 @@
 
             <td *ngFor="let valor of fila; let i = index">
 
-                <ng-container *ngIf="i !== fila.length - 1">
-                    {{ valor }}
+                <ng-container>
+                    {{ valor !== 'acciones' ? valor: '' }}
                 </ng-container>
 
-                <ng-container *ngIf="i === fila.length - 1">
+                <ng-container *ngIf="i === fila.length - 1 && acciones">
                     <button class="editar" (click)="editaFilar(fila[0])">Editar</button>
                     <button class="eliminar" (click)="abrirModal(fila[0])">Eliminar</button>
                     <button *ngIf="seleccion === true" class="seleccionar"
@@ -29,7 +29,7 @@
     </tbody>
 </table>
 
-<div class="paginacion">
+<div *ngIf="acciones" class="paginacion">
 
     <button (click)="cambiarPagina(paginaActual - 1)" [disabled]="paginaActual === 1">
         ‹ Anterior

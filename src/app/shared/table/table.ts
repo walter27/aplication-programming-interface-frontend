@@ -18,6 +18,7 @@ export class Tabla {
   @Output() abrir = new EventEmitter<number>();
 
   seleccion: boolean = false;
+  acciones: boolean = false
   origen: string = ''
 
   pageSize = 5;
@@ -34,6 +35,8 @@ export class Tabla {
       this.seleccion = true
       this.origen = origen
     }
+    let accion = this.cabeceras.find(cabecera => cabecera === 'Acciones')
+    if (accion) this.acciones = true
   }
 
   get totalPaginas(): number {

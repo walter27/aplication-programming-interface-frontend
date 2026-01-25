@@ -16,8 +16,8 @@ body {
 }
 
 .sidebar {
-    background-color: #232C35;
-    color: white;
+    border: 1px solid black;
+    color: black;
     padding: 20px;
 }
 

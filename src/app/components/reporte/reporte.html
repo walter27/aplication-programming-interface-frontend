@@ -1,0 +1,24 @@
+<div class="contenedor">
+
+    <div class="fila fila-fechas">
+
+        <input type="date" name="fechaInicio" [(ngModel)]="fechaInicio" (change)="onFechaInicioChange()" required />
+
+        <input type="date" name="fechaFin" [(ngModel)]="fechaFin" [min]="fechaInicio" required
+            [disabled]="!fechaInicio" />
+
+        <button (click)="buscar()" [disabled]="!fechaInicio || !fechaFin || cargando">
+            Buscar
+        </button>
+        <span *ngIf="cargando" class="spinner"></span>
+
+        <button (click)="generarPdf()" [disabled]="!datos.length">
+            Descargar
+        </button>
+    </div>
+
+    <div class="fila">
+        <app-table [cabeceras]="cabeceras" [datos]="datos"></app-table>
+    </div>
+
+</div>

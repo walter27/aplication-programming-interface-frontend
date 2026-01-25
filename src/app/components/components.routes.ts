@@ -30,6 +30,11 @@ export const ROUTES_COMPONENTS: Routes = [
                 path: 'movimiento/:idCuenta',
                 loadComponent: () =>
                     import('./movimiento/movimiento').then(m => m.Movimiento)
+            },
+            {
+                path: 'reporte',
+                loadComponent: () =>
+                    import('./reporte/reporte').then(m => m.Reporte)
             }
         ]
     }

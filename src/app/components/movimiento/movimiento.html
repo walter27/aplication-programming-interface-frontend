@@ -16,7 +16,7 @@
         <form #f="ngForm" (ngSubmit)="enviar(f)" class="form">
             <div>
                 <label>Numero cuenta</label>
-                <input type="text" name="numeroCuenta" [(ngModel)]="cuenta.numeroCuenta" #numeroCuenta="ngModel" />
+                <input type="text" name="numeroCuenta" disabled [(ngModel)]="cuenta.numeroCuenta" #numeroCuenta="ngModel" />
             </div>
             <div>
                 <label>Fecha</label>
