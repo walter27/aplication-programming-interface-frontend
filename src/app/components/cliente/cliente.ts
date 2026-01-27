@@ -52,10 +52,7 @@ export class Cliente implements OnInit {
   }
 
   ngOnInit() {
-
-
     this.listar(this.pagina)
-
   }
 
   leer(idCliente: any) {
